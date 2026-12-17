@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessingPhase } from './ProcessingPhase.js';
+import type { Isic8211ConceptNode } from './Isic8211ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorConsole {
+export namespace Isic8211CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeTaskCount'
-    | 'consoleUrl'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAccessible'
-    | 'lastRenderedAt'
-    | 'skinVersion'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phases: $SingleLinkAccessor<ProcessingPhase>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8211ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveTaskCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeTaskCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsoleUrl'
+     *   display name: 'ConceptNodeId'
      */
-    readonly consoleUrl: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace OperatorConsole {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace OperatorConsole {
     /**
      *   property status: active
      *
-     *   display name: 'IsAccessible'
+     *   display name: 'MappingRelation'
      */
-    readonly isAccessible: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRenderedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastRenderedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkinVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly skinVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace OperatorConsole {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorConsole, OperatorConsole.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8211CrosswalkEdge, Isic8211CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorConsole.Props = keyof OperatorConsole.Props,
-  > = $Osdk.Instance<OperatorConsole, OPTIONS, K>;
+    K extends keyof Isic8211CrosswalkEdge.Props = keyof Isic8211CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8211CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorConsole.Props = keyof OperatorConsole.Props,
+    K extends keyof Isic8211CrosswalkEdge.Props = keyof Isic8211CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorConsole extends $ObjectTypeDefinition {
+export interface Isic8211CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorConsole';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8211CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorConsole.ObjectSet;
-    props: OperatorConsole.Props;
-    linksType: OperatorConsole.Links;
-    strictProps: OperatorConsole.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperatorConsole';
-    description: 'A rendered HTML console view providing the human operator with real-time visibility into tasks, assignments, and governance state.';
-    displayName: 'Operator Console';
+    objectSet: Isic8211CrosswalkEdge.ObjectSet;
+    props: Isic8211CrosswalkEdge.Props;
+    linksType: Isic8211CrosswalkEdge.Links;
+    strictProps: Isic8211CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8211CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8211 concepts to external registries.';
+    displayName: 'ISIC-8211 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface OperatorConsole extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phases: $ObjectMetadata.Link<ProcessingPhase, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic8211ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveTaskCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeTaskCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsoleUrl'
+       *   display name: 'ConceptNodeId'
        */
-      consoleUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface OperatorConsole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface OperatorConsole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAccessible'
+       *   display name: 'MappingRelation'
        */
-      isAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRenderedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastRenderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkinVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      skinVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface OperatorConsole extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorConsole';
+    rid: 'ri.Isic8211CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorConsole = {
+export const Isic8211CrosswalkEdge = {
   type: 'object',
-  apiName: 'OperatorConsole',
+  apiName: 'Isic8211CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorConsole',
+    rid: 'ri.Isic8211CrosswalkEdge',
   },
-} satisfies OperatorConsole & { internalDoNotUseMetadata: { rid: string } } as OperatorConsole;
+} satisfies Isic8211CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8211CrosswalkEdge;

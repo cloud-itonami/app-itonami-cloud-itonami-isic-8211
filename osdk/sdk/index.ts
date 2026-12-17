@@ -1,23 +1,16 @@
-export {
-  advanceProcessingPhase,
-  assignStaffToTask,
-  logTaskCompletion,
-  placeSupplyOrder,
-  raiseConfidentialityFlag,
-  renderOperatorConsole,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdministrativeTask,
-  ConfidentialityFlag,
-  OperatorConsole,
-  ProcessingPhase,
-  StaffAssignment,
-  SupplyOrder,
+  RepositoryAnchor,
+  Isic8211ConceptNode,
+  Isic8211CrosswalkEdge,
+  Isic8211Receipt,
+  Isic8211SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
