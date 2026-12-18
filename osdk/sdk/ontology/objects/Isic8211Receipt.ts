@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdministrativeTask } from './AdministrativeTask.js';
+import type { Isic8211SchemeEntry } from './Isic8211SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffAssignment {
+export namespace Isic8211Receipt {
   export type PropertyKeys =
-    | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hoursAllocated'
-    | 'isActive'
-    | 'roleCode'
-    | 'staffName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly tasks: $SingleLinkAccessor<AdministrativeTask>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8211SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace StaffAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace StaffAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'HoursAllocated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hoursAllocated: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'ReceiptId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RoleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly roleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffName'
+     *   display name: 'RootCid'
      */
-    readonly staffName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace StaffAssignment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffAssignment, StaffAssignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8211Receipt, Isic8211Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffAssignment.Props = keyof StaffAssignment.Props,
-  > = $Osdk.Instance<StaffAssignment, OPTIONS, K>;
+    K extends keyof Isic8211Receipt.Props = keyof Isic8211Receipt.Props,
+  > = $Osdk.Instance<Isic8211Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffAssignment.Props = keyof StaffAssignment.Props,
+    K extends keyof Isic8211Receipt.Props = keyof Isic8211Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffAssignment extends $ObjectTypeDefinition {
+export interface Isic8211Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffAssignment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8211Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffAssignment.ObjectSet;
-    props: StaffAssignment.Props;
-    linksType: StaffAssignment.Links;
-    strictProps: StaffAssignment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StaffAssignment';
-    description: 'A scheduling record linking a staff member to a specific administrative task or task group.';
-    displayName: 'Staff Assignment';
+    objectSet: Isic8211Receipt.ObjectSet;
+    props: Isic8211Receipt.Props;
+    linksType: Isic8211Receipt.Links;
+    strictProps: Isic8211Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8211Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8211.';
+    displayName: 'ISIC-8211 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tasks: $ObjectMetadata.Link<AdministrativeTask, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8211SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoursAllocated'
+       *   display name: 'OntologyVerificationState'
        */
-      hoursAllocated: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'ReceiptId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffName'
+       *   display name: 'RootCid'
        */
-      staffName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface StaffAssignment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffAssignment';
+    rid: 'ri.Isic8211Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffAssignment = {
+export const Isic8211Receipt = {
   type: 'object',
-  apiName: 'StaffAssignment',
+  apiName: 'Isic8211Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffAssignment',
+    rid: 'ri.Isic8211Receipt',
   },
-} satisfies StaffAssignment & { internalDoNotUseMetadata: { rid: string } } as StaffAssignment;
+} satisfies Isic8211Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8211Receipt;

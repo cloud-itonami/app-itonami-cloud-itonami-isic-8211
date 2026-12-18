@@ -1,6 +1,6 @@
-export { AdministrativeTask } from './objects/AdministrativeTask.js';
-export { ConfidentialityFlag } from './objects/ConfidentialityFlag.js';
-export { OperatorConsole } from './objects/OperatorConsole.js';
-export { ProcessingPhase } from './objects/ProcessingPhase.js';
-export { StaffAssignment } from './objects/StaffAssignment.js';
-export { SupplyOrder } from './objects/SupplyOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic8211ConceptNode } from './objects/Isic8211ConceptNode.js';
+export { Isic8211CrosswalkEdge } from './objects/Isic8211CrosswalkEdge.js';
+export { Isic8211Receipt } from './objects/Isic8211Receipt.js';
+export { Isic8211SchemeEntry } from './objects/Isic8211SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
